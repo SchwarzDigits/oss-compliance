@@ -30,3 +30,6 @@ excludes:
     - pattern: "**/node_modules/**"
       reason: "BUILD_TOOL_OF"
       comment: "Vendored npm packages, will be re-resolved by the package manager."
+    - pattern: ".github/**"
+      reason: "BUILD_TOOL_OF"
+      comment: "CI configuration (GitHub Actions workflows and actions). Not part of the distributed software; ORT would otherwise treat every referenced action as a dependency and scan its sources."

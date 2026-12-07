@@ -114,8 +114,8 @@ complementary ways:
 1. **Manifest-based detection (Analyzer):** for ecosystems where
    licenses are declared in package metadata (Maven, npm, PyPI,
    Cargo, etc.), ORT reads the license directly from the manifest.
-2. **Source-based detection (Scanner with Askalono):** for every
-   dependency, ORT downloads the source and runs Askalono to
+2. **Source-based detection (Scanner with Provenant):** for every
+   dependency, ORT downloads the source and runs Provenant to
    identify the license from the package's `LICENSE` file. This is
    essential for ecosystems like Go, where `go.mod` does not carry
    license metadata.
