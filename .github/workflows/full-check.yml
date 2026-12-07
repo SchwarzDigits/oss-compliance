@@ -39,7 +39,7 @@ on:
         default: ''
       scanner:
         description: |
-          Whether to run the ORT scanner phase (Askalono) on top of the
+          Whether to run the ORT scanner phase (Provenant) on top of the
           analyzer. Values:
             - auto     (default) run scanner if any package manager is
                        present whose declared licenses are unreliable
@@ -389,7 +389,7 @@ jobs:
           # (placed before the subcommand for global -P properties).
           # Only applied when the scanner phase actually runs; harmless
           # when it doesn't.
-          ort-cli-scan-args: '--scanners Askalono'
+          ort-cli-scan-args: '--scanners Provenant'
           # The `run` argument controls which ORT phases execute. The
           # scanner phase is included only when the decide-ort job has
           # determined a source scan adds value (Go/npm/Cargo/etc.) or
