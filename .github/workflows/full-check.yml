@@ -325,7 +325,10 @@ jobs:
     needs: decide-ort
     if: needs.decide-ort.outputs.run_ort == 'true'
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    # The scanner downloads and scans the sources of every dependency,
+    # and ORT keeps no scan results between runs. Repositories with many
+    # npm packages (about 800) need more than 30 minutes.
+    timeout-minutes: 90
 
     steps:
       - name: Use HTTPS instead of SSH for Git cloning
