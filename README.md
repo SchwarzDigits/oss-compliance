@@ -59,13 +59,19 @@ For more detail, see [docs/onboarding.md](docs/onboarding.md).
 config.yml                         # ORT runtime configuration (scanners, etc.)
 license-classifications.yml        # license categorization (used by evaluator)
 evaluator.rules.kts                # ORT evaluator rules in Kotlin DSL
+package-configurations/            # reviewed corrections for single dependencies
 docs/onboarding.md                 # integration guide
 ```
 
 The ORT-specific configuration files (`.ort.yml`, `config.yml`,
-`license-classifications.yml`, `evaluator.rules.kts`) live in the
-repository root, because that is where ORT expects them when it pulls
-the configuration repository.
+`license-classifications.yml`, `evaluator.rules.kts`,
+`package-configurations/`) live in the repository root, because that is
+where ORT expects them when it pulls the configuration repository.
+
+A file in `package-configurations/` corrects the scan of one dependency:
+path excludes for code that is not part of the package (tests, for
+example) and license finding curations where the scanner got a license
+wrong. Each correction carries the reason it was reviewed and accepted.
 
 ## Versioning
 
