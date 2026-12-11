@@ -188,10 +188,11 @@ discuss it case by case and update the central policy if appropriate.
   to build on macOS or Windows can run the central workflow alongside
   their own platform-specific CI.
 - The license analysis takes 5-20 minutes when it runs (includes
-  source download for all dependencies). To keep PR feedback fast,
-  ORT only runs when a dependency manifest changed in the PR or push,
-  plus once weekly regardless. Most PRs see the workflow complete in
-  1-2 minutes (Trivy and Gitleaks only).
+  source download for all dependencies), with several hundred npm
+  packages up to an hour; the job stops after 90 minutes. To keep PR
+  feedback fast, ORT only runs when a dependency manifest changed in
+  the PR or push, plus once weekly regardless. Most PRs see the
+  workflow complete in 1-2 minutes (Trivy and Gitleaks only).
 - The weekly schedule produces a weekly SBOM, License-Report, and
   Compliance status as workflow artifacts. The OSS Committee monitors
   these centrally.
