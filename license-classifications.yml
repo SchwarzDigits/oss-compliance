@@ -67,6 +67,16 @@ categorizations:
     categories: [ "copyleft-limited" ]
   - id: "GPL-2.0-only WITH Classpath-exception-2.0"
     categories: [ "copyleft-limited" ]
+  # System headers whose exception frees programs that use them: Linux
+  # kernel UAPI headers (syscall note) and GCC headers (runtime library
+  # exception). Found in Go packages generated from C, such as
+  # modernc.org/libc and modernc.org/sqlite.
+  - id: "GPL-2.0-only WITH Linux-syscall-note"
+    categories: [ "copyleft-limited" ]
+  - id: "GPL-2.0-or-later WITH Linux-syscall-note"
+    categories: [ "copyleft-limited" ]
+  - id: "GPL-3.0-or-later WITH GCC-exception-3.1"
+    categories: [ "copyleft-limited" ]
 
   # Copyleft (strong) — currently flagged for committee review case by case.
   - id: "GPL-2.0-only"

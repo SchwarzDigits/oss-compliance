@@ -1,0 +1,38 @@
+# modernc.org/libc is the C standard library translated to Go by ccgo; it
+# is what lets modernc.org/sqlite run without cgo. The package itself is
+# BSD-3-Clause. The translation copies the comments of the system headers
+# it was generated from, license notices included. The scanner reads
+# some of these notices without the exception that applies to them.
+#
+# Reviewed with version 1.83.1. Applies to all versions.
+#
+# Changes to this file require review by the OSS Committee.
+
+id: "Go::modernc.org/libc:"
+
+path_excludes:
+  - pattern: "testdata/**"
+    reason: "TEST_OF"
+    comment: >-
+      Test suites and their license texts (libc-test, crlibm under GPL),
+      not compiled into the package.
+
+license_finding_curations:
+  - path: "**/*_linux_*.go"
+    detected_license: "GPL-2.0-only"
+    reason: "INCORRECT"
+    comment: >-
+      Notice from a Linux kernel UAPI header, generated into Go. Every such
+      notice follows the line `SPDX-License-Identifier: GPL-2.0 WITH
+      Linux-syscall-note`; the scanner matched the notice text without it.
+      The syscall note states that user programs using the kernel through
+      system calls are not derived works.
+    concluded_license: "GPL-2.0-only WITH Linux-syscall-note"
+  - path: "**/*_linux_*.go"
+    detected_license: "GPL-2.0-or-later"
+    reason: "INCORRECT"
+    comment: >-
+      Notice from a Linux kernel UAPI header, generated into Go, under
+      `SPDX-License-Identifier: GPL-2.0+ WITH Linux-syscall-note`; the
+      scanner matched the notice text without the note.
+    concluded_license: "GPL-2.0-or-later WITH Linux-syscall-note"

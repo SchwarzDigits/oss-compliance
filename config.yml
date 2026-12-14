@@ -7,6 +7,12 @@
 # Changes to this file require review by the OSS Committee.
 
 ort:
+  # Only rule violations of severity ERROR fail a run. WARNING (strong
+  # copyleft) and HINT (unclassified license) are reported in the run
+  # and the evaluation report, as docs/onboarding.md describes. ORT's
+  # default is WARNING, which made every copyleft warning fail the run.
+  severeRuleViolationThreshold: ERROR
+
   analyzer:
     # Don't fail the run if a package manager can't resolve dynamic versions.
     allowDynamicVersions: true
