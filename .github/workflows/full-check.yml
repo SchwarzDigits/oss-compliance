@@ -331,6 +331,25 @@ jobs:
     timeout-minutes: 90
 
     steps:
+      - name: Free disk space
+        # The ORT image and the dependencies the analyzer downloads
+        # (Gradle, npm, ...) can fill the runner's disk; in private
+        # repositories, whose runners are smaller, the job failed with "No
+        # space left on device". This removes preinstalled toolchains that
+        # neither ORT nor a pre-analyzer script uses; JDKs, the Android
+        # SDK, Node and Python stay.
+        run: |
+          df -h /
+          sudo rm -rf \
+            /usr/share/dotnet \
+            /opt/ghc /usr/local/.ghcup \
+            /usr/share/swift \
+            /opt/hostedtoolcache/CodeQL \
+            /usr/local/share/powershell \
+            /usr/local/share/chromium \
+            /opt/az /usr/local/julia*
+          df -h /
+
       - name: Use HTTPS instead of SSH for Git cloning
         run: git config --global url.https://github.com/.insteadOf ssh://git@github.com/
 
@@ -383,6 +402,12 @@ jobs:
         with:
           ort-config-repository: ${{ env.ORT_CONFIG_REPO }}
           ort-config-revision: ${{ env.ORT_CONFIG_REF }}
+          # A fixed ORT release instead of the action's default `latest`:
+          # ORT publishes a major release every week, and a new one must
+          # not change every repository's results overnight. To update,
+          # test the new release on a fork, then change tag and digest
+          # here (docs: README, "Updating ORT").
+          image: 'ghcr.io/oss-review-toolkit/ort:102.0.0@sha256:68a5ba91d30f06e8859d663c2c3838dea58015fd4df19cc047dadcec9ec271d2'
           allow-dynamic-versions: 'true'
           docker-cli-args: '-e JDK_JAVA_OPTIONS=-Xmx12g'
           fail-on: 'violations'

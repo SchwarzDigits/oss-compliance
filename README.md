@@ -79,6 +79,18 @@ Stable, breaking-change-free integration is provided through the `v1`
 git tag. Major-version increments may introduce breaking changes; minor
 and patch updates are non-breaking.
 
+### Updating ORT
+
+The workflow runs a fixed ORT release, set by tag and digest in the
+`image` input of the "Run ORT" step in `full-check.yml`. ORT publishes a
+major release about every week; updating is a deliberate change:
+
+1. Look up the release and its digest (`ghcr.io/oss-review-toolkit/ort`).
+2. Change tag and digest in a branch and run the workflow from that
+   branch on test forks of a few onboarded repositories (Go, npm,
+   Gradle), with the current configuration.
+3. Merge, then move `v1`.
+
 ## Governance
 
 This repository is maintained by the Schwarz Digits Open Source
